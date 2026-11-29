@@ -34,6 +34,7 @@ class StudentReportCardBuilder {
               pdfwidgets.SizedBox(
                 height: 5
               ),
+              
 
               pdfwidgets.Text(
                 schoolName,

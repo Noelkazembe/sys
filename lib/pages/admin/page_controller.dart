@@ -2,14 +2,12 @@ import 'package:student_manager/pages/admin/home_page.dart';
 import 'package:student_manager/pages/admin/report_page.dart';
 import 'package:student_manager/pages/admin/settings_page.dart';
 import 'package:student_manager/pages/admin/student_page_controller.dart';
-import 'package:student_manager/pages/admin/students_pageb.dart';
 import 'package:student_manager/pages/admin/teachers_screen.dart';
 import 'package:student_manager/pages/admin/timetable_screen.dart';
 import 'grade_entry.dart';
 import 'fees_page.dart';
 import 'package:flutter/material.dart';
 
-import 'timetables.dart';
 
 class HomeController extends StatefulWidget {
   const HomeController({super.key});
@@ -20,6 +18,14 @@ class HomeController extends StatefulWidget {
 
 class _HomeControllerState extends State<HomeController> {
 
+  void openDrawer(){
+    NavigationDrawer(
+      children: [
+        Text("My drawer opened")
+      ]
+    );
+  }
+
   void switchPage(int index){
     setState(() {
       selectedDestination = index;
@@ -29,7 +35,7 @@ class _HomeControllerState extends State<HomeController> {
   List<Widget> pages = [
     HomePage(),
     TimetableDemo(),
-    GradeEntry(),
+    GradesEntryPage(),
     FeesPage(),
     StudentPageController(),
     ReportPage(),
@@ -46,6 +52,41 @@ class _HomeControllerState extends State<HomeController> {
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
+
+          if(constraints.maxWidth <= 800){
+            return Stack(
+              children: [
+                
+
+                Expanded(
+                child: Container(
+                  child: pages[selectedDestination],
+                ),
+              ),
+
+              Positioned(
+                  top: 0.5,
+                  left: 0.1,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: .circular(15),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color.fromARGB(67, 158, 158, 158),
+                        )
+                      ]
+                    ),
+                    child: IconButton(
+                      onPressed: ()=> openDrawer(), 
+                      icon: Icon(Icons.menu),
+                    ),
+                  )
+                ),
+
+              ],
+            );
+          }
           return Expanded(
             child: Row(
               children: [
@@ -90,7 +131,7 @@ class _HomeControllerState extends State<HomeController> {
                     NavigationRailDestination(
                       icon: Icon(Icons.account_balance_wallet_outlined),
                       selectedIcon: Icon(Icons.account_balance_wallet, color: Color.fromARGB(230, 23, 23, 164)),
-                      label: Text('Fees Ledger'),
+                      label: Text('Fees collections'),
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.people_outlined), 

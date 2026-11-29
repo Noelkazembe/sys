@@ -54,7 +54,7 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   TitleText(title: 'Welcome Back, Admin'),
       
-                  const Text('Here is what requires your attention today across the institution.'),
+                  const Text('Here is what requires your attention today'),
                 ],
               ),
               ElevatedButton.icon(
@@ -130,6 +130,61 @@ class _HomePageState extends State<HomePage> {
             },
           ),
           const SizedBox(height: 32),
+   
+                Flexible(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          padding: .all(10),
+                          decoration: BoxDecoration(
+                            borderRadius: .circular(15),
+                            color: Colors.white,
+                          ),
+                  
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              Text(
+                                "Best performing students",
+                                style: TextStyle(
+                                  fontWeight: .bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                  
+                              SizedBox(
+                                height: 5,
+                              ),
+                  
+                              Expanded(
+                                child: ListView.builder(
+                                  itemCount: 10,
+                                  itemBuilder: (context, index){
+                                    return ListTile(
+                                      title: Text(
+                                        "Noel Kazembe",
+                                        style: TextStyle(
+                                          
+                                        ),
+                                      ),
+                                
+                                      leading: Text(
+                                        '${index + 1}'
+                                      ),
+                                    );
+                                  }
+                                ),
+                              )
+                            ],
+                          ),
+                        )
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 32),
       
           Expanded(
             child: Row(
@@ -137,11 +192,12 @@ class _HomePageState extends State<HomePage> {
               children: [
                 Expanded(
                   flex: 2,
-                  child: Card(
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Colors.grey.shade200),
-                      borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    padding: .all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.white70,
+                      borderRadius: .circular(15),
+    
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(20.0),
@@ -180,6 +236,8 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
+                
+    
                 const SizedBox(width: 16),
                 Expanded(
                   flex: 1,
@@ -210,20 +268,22 @@ class _HomePageState extends State<HomePage> {
           //     Text('All local data backed up to cloud'),
           //   ],
           // ),
-
+    
           ListTile(
             title: Text(
               "New registration",
             ),
-
+    
             leading: Icon(
               Icons.verified,
               color: Colors.orange,
             ),
-
+    
             subtitle: Text(
-              "Maxwell manda registered waiting approval (Maths, physics and biology"),
-
+              "Maxwell manda registered waiting approval (Maths, physics and biology",
+                overflow: .ellipsis,
+              ),
+    
               // trailing: Row(
               //   children: [
               //     ElevatedButton.icon(onPressed: (){}, label: Text("Approve"), icon: Icon(Icons.done)),

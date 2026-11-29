@@ -580,7 +580,7 @@ class _PerformanceTabState extends State<_PerformanceTab> {
                     trailing: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: _gradeColor(g.score).withOpacity(0.1),
+                        color: _gradeColor(g.score).withValues(alpha:  0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(

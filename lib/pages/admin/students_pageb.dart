@@ -112,23 +112,13 @@ class _StudentsPagebState extends State<StudentsPageb> {
                   ),
                 )
               ),
-
               SizedBox(
                 width: 25,
               ),
               
               ElevatedButton.icon(
                 onPressed: () {                  
-                  showDialog(
-                    context: context, 
-                    builder: (context){
-                      return Container(
-                        color: Colors.grey,
-                        height: 100,
-                        width: 100,
-                      );
-                    }
-                  );
+                  NewStudentEntry(onSaveStudent: controller.loadStudents);
                 },
                 icon: Icon(Icons.add),
                 label:  Text("Add New Student",),
@@ -281,9 +271,7 @@ class _StudentsPagebState extends State<StudentsPageb> {
               decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: .circular(15),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: .04), blurRadius: 10, offset: const Offset(0, 4)),
-              ],
+              border: .all(color: Colors.blue.shade200, width: 0.5, ),
               ),
 
               child: FutureBuilder(
