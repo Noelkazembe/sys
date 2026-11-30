@@ -32,6 +32,13 @@ jobs:
 
       - run: npm install --global vercel@latest
 
+      - name: Debug Vercel secrets
+        run: |
+          echo "ORG length: ${#VERCEL_ORG_ID}"
+          echo "PROJECT length: ${#VERCEL_PROJECT_ID}"
+          echo "TOKEN length: ${#VERCEL_TOKEN}"
+          vercel whoami
+
       - name: Add Vercel routing config
         run: echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > build/web/vercel.json
 
