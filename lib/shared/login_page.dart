@@ -254,7 +254,7 @@ class _LoginFormState extends State<LoginForm> {
     if (!mounted) return;
     setState(() => _loading = false);
 
-    Navigator.pop(context);
+   
     if(_passwordController.text.trim() == "letmein" && _idController.text.trim() == "admin@edu.com"){
       Navigator.push(context, MaterialPageRoute(
         builder: (context){
