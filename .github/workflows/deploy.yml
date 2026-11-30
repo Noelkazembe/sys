@@ -10,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
     steps:
@@ -32,15 +30,14 @@ jobs:
 
       - run: npm install --global vercel@latest
 
-      - name: Debug Vercel secrets
-        run: |
-          echo "ORG length: ${#VERCEL_ORG_ID}"
-          echo "PROJECT length: ${#VERCEL_PROJECT_ID}"
-          echo "TOKEN length: ${#VERCEL_TOKEN}"
-          vercel whoami
+      - name: Link project
+        run: vercel link --yes --project sys --scope the-boy-tech --token $VERCEL_TOKEN
 
       - name: Add Vercel routing config
         run: echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > build/web/vercel.json
 
       - name: Deploy to Vercel
-        run: vercel deploy build/web --prod --yes
+        run: |
+          cp -r .vercel build/web/.vercel
+          cd build/web
+          vercel deploy --prod --yes --token $VERCEL_TOKEN
