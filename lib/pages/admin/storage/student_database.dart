@@ -1,86 +1,22 @@
+  VERCEL_TOKEN: ***
+  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+  PUB_CACHE: /home/runner/.pub-cache
+Compiling lib/main.dart for the Web...                          
+lib/db_init_web.dart:5:3:
+Error: Setter not found: 'databaseFactory'.
+  databaseFactory = databaseFactoryFfiWebNoWebWorker;
+  ^^^^^^^^^^^^^^^
+Error: Compilation failed.
+Wasm dry run findings:
+Found incompatibilities with WebAssembly.
 
-import 'package:flutter/foundation.dart';
-import 'package:path/path.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:student_manager/util/models/student.dart';
+file:///home/runner/.pub-cache/hosted/pub.dev/image-4.3.0/lib/src/exif/ifd_directory.dart 174:26 - avoid_double_and_int_checks lint violation: Explicit check for double or int. (13)
+file:///home/runner/.pub-cache/hosted/pub.dev/image-4.3.0/lib/src/exif/ifd_directory.dart 183:26 - avoid_double_and_int_checks lint violation: Explicit check for double or int. (13)
 
-class StudentDatabase{
-    static Database? _database;
+Consider addressing these issues to enable wasm builds. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
 
-    Future<Database> get database async {
-        if (_database != null) {
-          return _database!;
-        }
-
-        _database = await initDatabase();
-        return _database!;
-
-    }
-
-    Future<Database> initDatabase() async{
-        final path = kIsWeb? "Students.db": join( await getDatabasesPath(), "students.db");
-        return await openDatabase(
-            path,
-            version: 1,
-            onCreate: (db, version) => onCreateDatabase(db, version),
-        );
-    }
-
-    Future<void> onCreateDatabase(Database db, int version) async{
-        await db.execute('''
-            CREATE TABLE students(
-                regNo TEXT PRIMARY KEY,
-                fName TEXT,
-                lname TEXT,
-                studentClass TEXT,
-                gender TEXT,
-                feesStatus TEXT,
-                studentStatus TEXT,
-                dateEnrolled TEXT
-            )
-        ''');
-    }
-
-    Future<int> saveStudent(Student student) async{
-        final db = await database;
-         
-        return await db.insert(
-            'students',
-            student.toMap()
-        );
-    }
-
-    Future<List<Student>> getAllStudents() async{
-        final db = await database;
-        final mapped = await db.query('students');
-        final allStudents  = mapped.map((student) {
-            return Student.fromMap(student);
-        }).toList();
-
-        return allStudents;
-    }
-
-    Future<Student> getStudentDetails(String regNumber) async{
-        final db = await database;
-        final mapped = await db.query(
-            "students",
-            where: "regNo = ?",
-            whereArgs: [regNumber]
-        );
-        if (mapped.isNotEmpty) {
-          return Student.fromMap(mapped[0]);
-        } else {
-          return Student(
-            regNo: "unkasdxnown", 
-            fName: "unknosedfwn", 
-            lname: "unknoewsdfwn", 
-            studentClass: "unknown", 
-            gender: "unknown", 
-            feesStatus: "unknown", 
-            studentStatus: "unknown", 
-            dateEnrolled: "unknown"
-            );
-        }
-        
-    }
-}
+Use --no-wasm-dry-run to disable these warnings.
+Target dart2js failed: Error: Failed to compile application for the Web.
+Compiling lib/main.dart for the Web...                             48.8s
+Error: Failed to compile application for the Web.
+Process completed with exit code 1.
