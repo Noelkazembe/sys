@@ -26,6 +26,7 @@ class _HomeControllerState extends State<HomeController> {
     );
   }
 
+
   void switchPage(int index){
     setState(() {
       selectedDestination = index;
