@@ -1,10 +1,8 @@
-
 name: Deploy Flutter Web to Vercel
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -12,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
     steps:
@@ -25,20 +21,23 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Build Flutter Web
+        run: flutter build web --release
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - run: npm install --global vercel@latest
 
-      - name: Pull Vercel configuration
-        run: vercel pull --yes --environment=production
+      - name: Link project
+        run: vercel link --yes --project sys --scope the-boy-tech --token $VERCEL_TOKEN
 
-      - name: Build Flutter Web
-        run: flutter build web --release
-
-      - name: Build Vercel deployment
-        run: vercel build --prod
+      - name: Add Vercel routing config
+        run: echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > build/web/vercel.json
 
       - name: Deploy to Vercel
-        run: vercel deploy --prebuilt --prod
+        run: |
+          cp -r .vercel build/web/.vercel
+          cd build/web
+          vercel deploy --prod --yes --token $VERCEL_TOKEN
