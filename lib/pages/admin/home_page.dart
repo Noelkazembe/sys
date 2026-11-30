@@ -98,7 +98,7 @@ class _HomePageState extends State<HomePage> {
                     child: MetricSummaryCard(
                       title: 'Total Students',
                       value: numberOfStudents.toString(),
-                      subtitle: '46% girls',
+                      subtitle: '-----',
                       icon: Icons.people,
                       color: Colors.blue,
                     ),
@@ -107,14 +107,14 @@ class _HomePageState extends State<HomePage> {
                   MetricSummaryCard(
                     title: 'Active Teachers',
                     value: '23',
-                    subtitle: '2 on leave today',
+                    subtitle: '-----',
                     icon: Icons.co_present,
                     color: Colors.teal,
                   ),
                   MetricSummaryCard(
                     title: 'Collected Fees',
                     value: 'MWK 78,450',
-                    subtitle: '82% of target reached',
+                    subtitle: '------',
                     icon: Icons.account_balance,
                     color: Colors.green,
                   ),
@@ -404,9 +404,9 @@ class MetricSummaryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(title, style: const TextStyle(color: Colors.grey, fontSize: 14)),
-                  Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
-                  Text(subtitle, style: TextStyle(color: color, fontSize: 11)),
+                  Text(title, style: const TextStyle(color: Colors.grey, fontSize: 14, overflow: .ellipsis)),
+                  Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22, overflow: .ellipsis)),
+                  Text(subtitle, style: TextStyle(color: color, fontSize: 11, overflow: .ellipsis)),
                 ],
               ),
             )

@@ -19,11 +19,7 @@ class HomeController extends StatefulWidget {
 class _HomeControllerState extends State<HomeController> {
 
   void openDrawer(){
-    NavigationDrawer(
-      children: [
-        Text("My drawer opened")
-      ]
-    );
+    
   }
 
 
@@ -51,6 +47,15 @@ class _HomeControllerState extends State<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(child: Text("Edu manager")),
+
+            Text("Contents cominng soon")
+          ],
+        ),
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
 
@@ -78,9 +83,13 @@ class _HomeControllerState extends State<HomeController> {
                         )
                       ]
                     ),
-                    child: IconButton(
-                      onPressed: ()=> openDrawer(), 
-                      icon: Icon(Icons.menu),
+                    child: Builder(
+                      builder: (context) {
+                        return IconButton(
+                          onPressed: ()=> Scaffold.of(context).openDrawer(), 
+                          icon: Icon(Icons.menu),
+                        );
+                      }
                     ),
                   )
                 ),

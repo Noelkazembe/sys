@@ -1,4 +1,5 @@
 
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:student_manager/util/models/student.dart';
@@ -17,7 +18,7 @@ class StudentDatabase{
     }
 
     Future<Database> initDatabase() async{
-        final path = join( await getDatabasesPath(), "students.db");
+        final path = kIsWeb? "Students.db": join( await getDatabasesPath(), "students.db");
         return await openDatabase(
             path,
             version: 1,
