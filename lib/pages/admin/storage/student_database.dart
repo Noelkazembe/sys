@@ -1,22 +1,62 @@
-  VERCEL_TOKEN: ***
-  FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
-  PUB_CACHE: /home/runner/.pub-cache
-Compiling lib/main.dart for the Web...                          
-lib/db_init_web.dart:5:3:
-Error: Setter not found: 'databaseFactory'.
-  databaseFactory = databaseFactoryFfiWebNoWebWorker;
-  ^^^^^^^^^^^^^^^
-Error: Compilation failed.
-Wasm dry run findings:
-Found incompatibilities with WebAssembly.
+import 'package:flutter/foundation.dart';
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:student_manager/util/models/student.dart';
 
-file:///home/runner/.pub-cache/hosted/pub.dev/image-4.3.0/lib/src/exif/ifd_directory.dart 174:26 - avoid_double_and_int_checks lint violation: Explicit check for double or int. (13)
-file:///home/runner/.pub-cache/hosted/pub.dev/image-4.3.0/lib/src/exif/ifd_directory.dart 183:26 - avoid_double_and_int_checks lint violation: Explicit check for double or int. (13)
+class StudentDatabase {
+  static Future<Database>? _dbFuture;
 
-Consider addressing these issues to enable wasm builds. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+  Future<Database> get database => _dbFuture ??= initDatabase();
 
-Use --no-wasm-dry-run to disable these warnings.
-Target dart2js failed: Error: Failed to compile application for the Web.
-Compiling lib/main.dart for the Web...                             48.8s
-Error: Failed to compile application for the Web.
-Process completed with exit code 1.
+  Future<Database> initDatabase() async {
+    final path = kIsWeb
+        ? 'students.db'
+        : join(await getDatabasesPath(), 'students.db');
+
+    return await openDatabase(
+      path,
+      version: 1,
+      onCreate: onCreateDatabase,
+    );
+  }
+
+  Future<void> onCreateDatabase(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE students(
+        regNo TEXT PRIMARY KEY,
+        fName TEXT,
+        lname TEXT,
+        studentClass TEXT,
+        gender TEXT,
+        feesStatus TEXT,
+        studentStatus TEXT,
+        dateEnrolled TEXT
+      )
+    ''');
+  }
+
+  Future<int> saveStudent(Student student) async {
+    final db = await database;
+    return await db.insert(
+      'students',
+      student.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<Student>> getAllStudents() async {
+    final db = await database;
+    final mapped = await db.query('students');
+    return mapped.map((student) => Student.fromMap(student)).toList();
+  }
+
+  Future<Student?> getStudentDetails(String regNumber) async {
+    final db = await database;
+    final mapped = await db.query(
+      'students',
+      where: 'regNo = ?',
+      whereArgs: [regNumber],
+    );
+    return mapped.isNotEmpty ? Student.fromMap(mapped.first) : null;
+  }
+}
