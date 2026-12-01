@@ -264,12 +264,7 @@ class _LoginFormState extends State<LoginForm> {
       );
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text('Logged in as ${_role.name}: ${_idController.text}'),
-      ),
-    );
+    
   }
 
   @override
@@ -342,6 +337,7 @@ class _LoginFormState extends State<LoginForm> {
             textInputAction: TextInputAction.next,
             decoration: const InputDecoration(
               labelText: 'Email or Student ID',
+border: OutlinedInputBorder(),
               prefixIcon: Icon(Icons.badge_outlined),
             ),
             validator: (v) {
@@ -358,6 +354,7 @@ class _LoginFormState extends State<LoginForm> {
             controller: _passwordController,
             obscureText: _obscure,
             textInputAction: TextInputAction.done,
+border: OutlinedInputBorder(),
             onFieldSubmitted: (_) => _submit(),
             decoration: InputDecoration(
               labelText: 'Password',
