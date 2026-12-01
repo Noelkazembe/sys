@@ -215,8 +215,6 @@ class LogoBadge extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Login form (used on both layouts)
 // ---------------------------------------------------------------------------
-enum UserRole { student, teacher, admin }
-
 class LoginForm extends StatefulWidget {
   final bool showLogo;
   const LoginForm({super.key, required this.showLogo});
@@ -230,7 +228,6 @@ class _LoginFormState extends State<LoginForm> {
   final _idController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  UserRole _role = UserRole.student;
   bool _obscure = true;
   bool _remember = false;
   bool _loading = false;
@@ -240,6 +237,34 @@ class _LoginFormState extends State<LoginForm> {
     _idController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  /// Filled field with no border at rest; outlined when focused.
+  InputDecoration _fieldDecoration({
+    required String label,
+    required IconData icon,
+    Widget? suffix,
+  }) {
+    final primary = Theme.of(context).colorScheme.primary;
+
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon),
+      suffixIcon: suffix,
+      filled: true,
+      fillColor: const Color(0xFFF4F6FB),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      border: border(Colors.transparent, 0),
+      enabledBorder: border(Colors.transparent, 0),
+      focusedBorder: border(primary, 2),
+      errorBorder: border(Colors.redAccent, 1.2),
+      focusedErrorBorder: border(Colors.redAccent, 2),
+    );
   }
 
   Future<void> _submit() async {
@@ -254,17 +279,12 @@ class _LoginFormState extends State<LoginForm> {
     if (!mounted) return;
     setState(() => _loading = false);
 
-   
-    if(_passwordController.text.trim() == "letmein" && _idController.text.trim() == "admin@edu.com"){
-      Navigator.push(context, MaterialPageRoute(
-        builder: (context){
-          return HomeController();
-        }
-        )
-      );
+    if (_passwordController.text.trim() == "letmein" &&
+        _idController.text.trim() == "admin@edu.com") {
+      Navigator.push(context, MaterialPageRoute(builder: (context) {
+        return HomeController();
+      }));
     }
-
-    
   }
 
   @override
@@ -303,42 +323,16 @@ class _LoginFormState extends State<LoginForm> {
             style: theme.textTheme.bodyLarge
                 ?.copyWith(color: Colors.grey.shade600),
           ),
-          const SizedBox(height: 28),
-
-          // Role selector
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<UserRole>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(
-                    value: UserRole.student,
-                    label: Text('Student'),
-                    icon: Icon(Icons.person_outline)),
-                ButtonSegment(
-                    value: UserRole.teacher,
-                    label: Text('Teacher'),
-                    icon: Icon(Icons.menu_book_outlined)),
-                ButtonSegment(
-                    value: UserRole.admin,
-                    label: Text('Admin'),
-                    icon: Icon(Icons.admin_panel_settings_outlined)),
-              ],
-              selected: {_role},
-              onSelectionChanged: (s) => setState(() => _role = s.first),
-            ),
-          ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 32),
 
           // ID / Email
           TextFormField(
             controller: _idController,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              labelText: 'Email or Student ID',
-border: OutlinedInputBorder(),
-              prefixIcon: Icon(Icons.badge_outlined),
+            decoration: _fieldDecoration(
+              label: 'Email or Student ID',
+              icon: Icons.badge_outlined,
             ),
             validator: (v) {
               if (v == null || v.trim().isEmpty) {
@@ -354,12 +348,11 @@ border: OutlinedInputBorder(),
             controller: _passwordController,
             obscureText: _obscure,
             textInputAction: TextInputAction.done,
-border: OutlinedInputBorder(),
             onFieldSubmitted: (_) => _submit(),
-            decoration: InputDecoration(
-              labelText: 'Password',
-              prefixIcon: const Icon(Icons.lock_outline),
-              suffixIcon: IconButton(
+            decoration: _fieldDecoration(
+              label: 'Password',
+              icon: Icons.lock_outline,
+              suffix: IconButton(
                 icon: Icon(_obscure
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined),
